@@ -15,15 +15,16 @@ const Footer = () => {
             <img src="/img/logo/logoWhite.svg" alt="" className={"logo"} />
           </Box>
           <Box component={"div"} className={"footer-box"}>
-            <span>Total free customer care</span>
-            <p>+82 10 0000 0000</p>
+            <span>Total Free Customer Care</span>
+            <p>+82 10 4867 2909</p>
           </Box>
           <Box component={"div"} className={"footer-box"}>
-            <span>Need live support?</span>
-            <p>Mon - Fri, 09:00 - 18:00</p>
+            <span>Need Live</span>
+            <p>+82 10 4867 2909</p>
+            <span>Support?</span>
           </Box>
           <Box component={"div"} className={"footer-box"}>
-            <p>Follow us on social media</p>
+            <p>Follow Us On Social Media</p>
             <div className={"media-box"}>
               <FacebookOutlined />
               <Telegram />
@@ -44,12 +45,13 @@ const Footer = () => {
             <div>
               <strong>Popular Search</strong>
               <span>Property for Rent</span>
-              <span>Property for Sale</span>
+              <span>Property Low to hide</span>
             </div>
             <div>
               <strong>Quick Links</strong>
               <span>Terms of Use</span>
               <span>Privacy Policy</span>
+              <span>Pricing Plans</span>
               <span>Our Services</span>
               <span>Contact Support</span>
               <span>FAQs</span>
@@ -57,9 +59,9 @@ const Footer = () => {
             <div>
               <strong>Discover</strong>
               <span>Seoul</span>
+              <span>Gyeongido</span>
               <span>Busan</span>
-              <span>Incheon</span>
-              <span>Jeju</span>
+              <span>Jejudo</span>
             </div>
           </Box>
         </Stack>
