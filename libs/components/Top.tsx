@@ -3,11 +3,23 @@ import { Box, Stack } from "@mui/material";
 import Link from "next/link";
 import MenuItem from "@mui/material/MenuItem";
 import Menu from "@mui/material/Menu";
+import { useEffect, useState } from "react";
 
 const Top = () => {
+  const [colorChange, setColorChange] = useState<boolean>(false);
+
+  useEffect(() => {
+    const changeNavbarColor = () => {
+      setColorChange(window.scrollY >= 50);
+    };
+    changeNavbarColor();
+    window.addEventListener("scroll", changeNavbarColor);
+    return () => window.removeEventListener("scroll", changeNavbarColor);
+  }, []);
+
   return (
     <Stack className={"navbar"}>
-      <Stack className={"navbar-main"}>
+      <Stack className={`navbar-main ${colorChange ? "transparent" : ""}`}>
         <Stack className={"container"}>
           <Box component={"div"} className={"logo-box"}>
             <Link href={"/"}>

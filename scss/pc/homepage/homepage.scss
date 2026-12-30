@@ -1,5 +1,175 @@
 /** HOMEPAGE **/
 
+/** MIXINS **/
+// Bo'lim sarlavhasi: chapda nom va izoh, o'ngda tugmalar
+@mixin info-box {
+  .info-box {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    .left {
+      span {
+        display: block;
+        color: #181a20;
+        font-size: 34px;
+        font-weight: 500;
+        line-height: 40px;
+        letter-spacing: -0.68px;
+      }
+      p {
+        margin-top: 8px;
+        color: #181a20;
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+    .right {
+      .pagination-box {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        height: 20px;
+        svg {
+          color: #181a20;
+          cursor: pointer;
+          &.swiper-button-disabled {
+            opacity: 0.35;
+            cursor: default;
+          }
+        }
+      }
+      .more-box {
+        display: flex;
+        align-items: center;
+        height: 18px;
+        span {
+          margin-right: 11px;
+          color: #181a20;
+          font-size: 15px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+// Uy-joy kartasi: 3 ta bo'limda ishlatiladi, faqat eni va ichki joylari har xil
+@mixin property-card($width, $offset) {
+  width: $width;
+  cursor: pointer;
+  transition: transform 0.3s;
+  &:hover {
+    transform: scale(1.05);
+  }
+  .card-img {
+    position: relative;
+    height: 202px;
+    border-radius: 12px 12px 0 0;
+    background-position: center top;
+    background-size: cover;
+    .status {
+      position: absolute;
+      top: 20px;
+      left: $offset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 111px;
+      height: 30px;
+      border-radius: 6px;
+      background: #eb6753;
+      span {
+        margin-left: 4px;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+      }
+    }
+    .price {
+      position: absolute;
+      bottom: $offset;
+      left: $offset;
+      padding: 0 12px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #181a20;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 39px;
+    }
+  }
+  .info {
+    height: 173px;
+    box-sizing: border-box;
+    padding: 22px 22px 0;
+    border: 1px solid #dddddd;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(24, 26, 32, 0.07);
+    .title {
+      display: block;
+      color: #181a20;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+      letter-spacing: 0;
+    }
+    .desc {
+      margin-top: 6px;
+      color: #717171;
+      font-size: 13px;
+      line-height: 20px;
+    }
+    .options {
+      display: flex;
+      justify-content: space-between;
+      margin: 14px 0 15px;
+      div {
+        display: flex;
+        align-items: center;
+        height: 20px;
+      }
+      img {
+        width: 18px;
+        margin-right: 4px;
+      }
+      span {
+        color: #181a20;
+        font-size: 13px;
+      }
+    }
+    .bott {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      p {
+        color: #181a20;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .view-like-box {
+        display: flex;
+        align-items: center;
+        .view-icon {
+          color: #717171;
+        }
+        .like-icon {
+          margin-left: 9px;
+          color: #ff0000;
+        }
+        .view-cnt {
+          margin-left: 3px;
+          color: #717171;
+          font-family: $font;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}
+
 #pc-wrap {
   .header-main {
     width: 100%;
@@ -82,6 +252,147 @@
           border-radius: 50%;
           background: #f27741;
           cursor: pointer;
+        }
+      }
+    }
+  }
+
+  .home-page {
+    // Karta kattalashganda va soyasi kesilib qolmasligi uchun joy
+    .trend-property-swiper,
+    .popular-property-swiper,
+    .top-property-swiper {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 10px 14px;
+    }
+
+    .trend-properties {
+      padding: 114px 0 50px;
+      background: #ffffff;
+      @include info-box;
+      .card-box {
+        margin-top: 67px;
+      }
+      .trend-property-slide {
+        width: 300px;
+      }
+      .trend-card-box {
+        @include property-card(300px, 12px);
+      }
+    }
+
+    .popular-properties {
+      padding: 138px 0 173px;
+      background: #f6f6f6;
+      @include info-box;
+      .card-box {
+        margin-top: 38px;
+      }
+      .popular-property-slide {
+        width: 400px;
+      }
+      .popular-card-box {
+        @include property-card(400px, 20px);
+      }
+    }
+
+    .video-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 677px;
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.72);
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .top-properties {
+      padding: 137px 0 124px;
+      background: #ffffff;
+      @include info-box;
+      .card-box {
+        margin-top: 38px;
+      }
+      .top-property-slide {
+        width: 308px;
+      }
+      .top-card-box {
+        @include property-card(308px, 12px);
+      }
+      .swiper-top-pagination {
+        display: flex;
+        align-items: center;
+        width: auto;
+        .swiper-pagination-bullet {
+          margin: 0 5px;
+          background: #181a20;
+        }
+      }
+    }
+
+    .top-agents {
+      padding: 158px 0 133px;
+      background: #f6f6f6;
+      @include info-box;
+      .wrapper {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 86px;
+      }
+      .switch-btn {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 53px;
+        height: 53px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 10px 40px rgba(24, 26, 32, 0.05);
+        cursor: pointer;
+        svg {
+          color: #181a20;
+          font-size: 14px;
+        }
+        &.swiper-button-disabled {
+          cursor: default;
+          svg {
+            opacity: 0.35;
+          }
+        }
+      }
+      .top-agents-swiper {
+        width: 1170px;
+        margin: 0;
+      }
+      .top-agents-slide {
+        width: 209px;
+      }
+      .top-agent-card {
+        align-items: center;
+        img {
+          width: 209px;
+          height: 209px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+        strong {
+          margin-top: 21px;
+          color: #181a20;
+          font-size: 15px;
+          font-weight: 600;
+          line-height: 20px;
+        }
+        span {
+          margin-top: 6px;
+          color: #181a20;
+          font-size: 15px;
+          line-height: 20px;
         }
       }
     }
