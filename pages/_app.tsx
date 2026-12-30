@@ -7,6 +7,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "../scss/app.scss";
 import "../scss/pc/main.scss";
+import "../scss/mobile/main.scss";
 
 export default function App({ Component, pageProps }: AppProps) {
   console.log("APP component - Pages router");
