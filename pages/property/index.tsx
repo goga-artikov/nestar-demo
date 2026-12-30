@@ -1,12 +1,14 @@
 import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
-import { Container } from "@mui/material";
+import { Container, Stack } from "@mui/material";
 import { NextPage } from "next";
 
 const PropertyList: NextPage = () => {
   console.log("PROPERTY LIST COMPONENT - Pages router");
   return (
     <>
-      <Container>PROPERTY LIST</Container>
+      <div style={{ margin: "20px 0" }}>
+        <Stack className="container">PROPERTY LIST</Stack>
+      </div>
     </>
   );
 };
